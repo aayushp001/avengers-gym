@@ -113,9 +113,11 @@ footer{max-width:1080px;margin:auto;padding:24px 20px 40px;color:var(--muted);fo
  <form id="regForm">
   <div class="two"><label>Full name<input name="name" required autocomplete="name"></label><label>WhatsApp number<input name="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 digits" autocomplete="tel-national"></label></div>
   <div class="two"><label>Email (optional)<input name="email" type="email" autocomplete="email"></label>
-   <label>Gender<select name="gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></label></div>
+   <label>Gender<select name="gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></label></div>
   <div class="three"><label>Age<input name="age" type="number" min="12" max="99"></label><label>Height (cm)<input name="height" type="number" min="100" max="250"></label><label>Weight (kg)<input name="weight" type="number" min="25" max="250"></label></div>
   <label>Membership plan<select name="planId" id="planSelect" required><option value="">Loading plans…</option></select></label>
+  <div class="two"><label>Fitness goal (optional)<select name="goal"><option value="">Select</option><option>Weight Loss</option><option>Muscle Gain</option><option>General Fitness</option><option>Endurance</option><option>Flexibility</option></select></label>
+   <label>How you'll pay at the gym (optional)<select name="paymentMode"><option value="">Select</option><option>Cash</option><option>UPI</option><option>Card</option></select></label></div>
   <label class="chk"><input type="checkbox" name="optIn" required> I agree to receive my membership details and reminders on WhatsApp.</label>
   <button class="btn" type="submit">Register</button><div class="out" role="status"></div>
  </form>
@@ -205,7 +207,6 @@ submitter(document.getElementById("contactForm"), function(d,out){
 submitter(document.getElementById("regForm"), function(d,out){
   var p = plans.filter(function(x,i){ return (x.id||("sample"+i)) === d.planId; })[0];
   if(!p || !p.id) throw new Error("Choose a plan from your live Salesforce plans to register.");
-  d.duration = parseInt(p.duration,10) || 1;
   return call("register", d).then(function(){
     show(out,"ok","You are registered. Your membership details are on the way to your WhatsApp. Pay at the gym on your first visit.");
     document.getElementById("regForm").reset();
