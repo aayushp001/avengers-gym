@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IronWorks Gym</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏋️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ecede8;--surface:#fafaf7;--ink:#1a211e;--muted:#5b655f;--line:#cfd2c9;--accent:#2646e6;--on-accent:#fff;--ok:#1d7a46;--bad:#b3261e;
+ --display:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;--body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121715;--surface:#1b221f;--ink:#eef0ea;--muted:#9aa59d;--line:#2f3934;--accent:#7f95ff;--on-accent:#0d1230;--ok:#58c88a;--bad:#ff8a80}}
+:root[data-theme="dark"]{--bg:#121715;--surface:#1b221f;--ink:#eef0ea;--muted:#9aa59d;--line:#2f3934;--accent:#7f95ff;--on-accent:#0d1230;--ok:#58c88a;--bad:#ff8a80}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:1080px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font:800 22px var(--display);text-decoration:none;margin-right:auto;letter-spacing:-.02em}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:500}
+nav a[aria-current="page"]{color:var(--ink);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+nav a.cta{background:var(--accent);color:var(--on-accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:1080px;margin:auto;padding:40px 20px 64px}
+section[hidden]{display:none}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.03em;line-height:1.02;margin:0}
+h1{font-size:clamp(44px,9vw,104px);font-weight:800;max-width:11ch}
+h2{font-size:clamp(30px,5vw,48px);font-weight:800;margin-bottom:8px}
+.lead{color:var(--muted);max-width:52ch;margin:16px 0 28px}
+.hero{display:grid;gap:36px;grid-template-columns:1.4fr 1fr;align-items:end}
+@media(max-width:800px){.hero{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.pass{border-radius:18px;background:var(--accent);color:var(--on-accent);padding:24px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-2deg)}
+.pass b{font:800 28px var(--display);letter-spacing:-.02em}
+.btn{display:inline-block;border:0;border-radius:10px;padding:13px 22px;font:700 16px var(--body);background:var(--accent);color:var(--on-accent);cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-top:24px}
+.price{font:800 38px var(--display);letter-spacing:-.03em}.price small{font:500 15px var(--body);color:var(--muted)}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:6px}
+.avatar{width:100%;aspect-ratio:4/3;border-radius:10px;object-fit:cover;background:var(--line);margin-bottom:12px;display:grid;place-items:center;font:800 44px var(--display);color:var(--muted)}
+form{display:grid;gap:14px;max-width:560px;margin-top:20px}
+.two{display:grid;gap:14px;grid-template-columns:1fr 1fr}.three{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+label{display:grid;gap:5px;font-weight:700;font-size:15px}
+input,select,textarea{font:400 16px var(--body);padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}.chk input{width:auto;margin-top:5px}
+.msg{padding:12px 14px;border-radius:10px;font-size:15px;margin-top:6px}
+.msg.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.msg.err{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.note{font-size:14px;color:var(--muted)}
+.stat{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.stat:last-child{border:0}
+.pill{font-weight:700;padding:3px 12px;border-radius:99px}
+.pill.on{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}.pill.off{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+footer{max-width:1080px;margin:auto;padding:24px 20px 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:520px){.two,.three{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.pass{transition:transform .25s}.pass:hover{transform:rotate(0)}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+ <a class="logo" href="#home">IronWorks Gym</a>
+ <nav id="nav" aria-label="Main">
+  <a href="#home">Home</a><a href="#plans">Plans</a><a href="#trainers">Trainers</a><a href="#contact">Contact</a><a href="#login">Member login</a><a class="cta" href="#register">Join now</a>
+ </nav>
+</div></header>
+
+<main>
+<section id="home">
+ <div class="hero">
+  <div>
+   <h1>Train hard. Pay simply.</h1>
+   <p class="lead">Strength floor, cardio deck and coaches who know your name. Join online in two minutes and get your confirmation on WhatsApp.</p>
+   <div class="row"><a class="btn" href="#register">Join now</a><a class="btn alt" href="#plans">See plans</a></div>
+  </div>
+  <div class="pass" aria-hidden="true"><span>Member pass</span><b>Your name here</b><span>Valid on every visit, 5am to 10pm</span></div>
+ </div>
+ <div class="grid">
+  <div class="card"><h3>Open every day</h3><p class="note">5am to 10pm, Monday to Sunday.</p></div>
+  <div class="card"><h3>Single, couple or triple</h3><p class="note">Train with a partner or a small group and pay less each.</p></div>
+  <div class="card"><h3>Reminders on WhatsApp</h3><p class="note">Payment and renewal reminders reach you where you already look.</p></div>
+ </div>
+</section>
+
+<section id="plans" hidden>
+ <h2>Membership plans</h2><p class="lead">Prices come straight from our records, so what you see is what you pay.</p>
+ <div id="plansGrid" class="grid"></div><p id="plansNote" class="note"></p>
+</section>
+
+<section id="trainers" hidden>
+ <h2>Gym trainers</h2><p class="lead">Certified coaches for strength, fat loss and mobility.</p>
+ <div id="trainersGrid" class="grid"></div><p id="trainersNote" class="note"></p>
+</section>
+
+<section id="contact" hidden>
+ <h2>Contact us</h2><p class="lead">Ask about timings, trial sessions or group plans. We reply on WhatsApp or by phone.</p>
+ <div class="row"><div class="card"><b>Visit</b><br>12 Station Road, Balaghat, Madhya Pradesh</div><div class="card"><b>Call</b><br>+91 98765 43210</div></div>
+ <form id="contactForm">
+  <div class="two"><label>Your name<input name="name" required autocomplete="name"></label><label>Phone number<input name="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 digits" autocomplete="tel-national"></label></div>
+  <label>Message<textarea name="message" rows="4"></textarea></label>
+  <button class="btn" type="submit">Send enquiry</button><div class="out" role="status"></div>
+ </form>
+</section>
+
+<section id="register" hidden>
+ <h2>Join the gym</h2><p class="lead">Fill this in and pay at the gym on your first visit. We send your membership details on WhatsApp.</p>
+ <form id="regForm">
+  <div class="two"><label>Full name<input name="name" required autocomplete="name"></label><label>WhatsApp number<input name="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 digits" autocomplete="tel-national"></label></div>
+  <div class="two"><label>Email (optional)<input name="email" type="email" autocomplete="email"></label>
+   <label>Gender<select name="gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></label></div>
+  <div class="three"><label>Age<input name="age" type="number" min="12" max="99"></label><label>Height (cm)<input name="height" type="number" min="100" max="250"></label><label>Weight (kg)<input name="weight" type="number" min="25" max="250"></label></div>
+  <label>Membership plan<select name="planId" id="planSelect" required><option value="">Loading plans…</option></select></label>
+  <label class="chk"><input type="checkbox" name="optIn" required> I agree to receive my membership details and reminders on WhatsApp.</label>
+  <button class="btn" type="submit">Register</button><div class="out" role="status"></div>
+ </form>
+</section>
+
+<section id="login" hidden>
+ <h2>Member login</h2><p class="lead">We send a 6-digit code to your WhatsApp. No password needed.</p>
+ <form id="phoneForm"><label>Registered phone number<input name="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 digits" autocomplete="tel-national"></label><button class="btn" type="submit">Send code</button><div class="out" role="status"></div></form>
+ <form id="codeForm" hidden><label>6-digit code<input name="code" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"></label><button class="btn" type="submit">Log in</button><div class="out" role="status"></div></form>
+ <div id="member" class="card" hidden style="max-width:560px;margin-top:20px"></div>
+</section>
+</main>
+<footer>IronWorks Gym · Balaghat, Madhya Pradesh</footer>
+
+<script>
+// Change only if your function lives elsewhere.
+var API = "/.netlify/functions/api";
+var SAMPLE_PLANS = [
+ {id:"",name:"Starter",type:"Single",duration:"1 month",price:1200},
+ {id:"",name:"Quarter",type:"Single",duration:"3 months",price:3200},
+ {id:"",name:"Partner",type:"Couple",duration:"3 months",price:5400},
+ {id:"",name:"Crew",type:"Triple",duration:"6 months",price:11000}];
+var SAMPLE_TRAINERS = [
+ {name:"Rahul Verma",speciality:"Strength and powerlifting",bio:"8 years coaching beginners to first competition."},
+ {name:"Priya Sahu",speciality:"Fat loss and mobility",bio:"Certified trainer focused on safe, steady progress."}];
+var challenge = null, session = null, plans = [];
+
+function call(action, body, get){
+  var opts = get ? {} : {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(Object.assign({action:action}, body))};
+  return fetch(API + (get ? "?action="+action : ""), opts).then(function(r){
+    return r.json().then(function(d){ if(!r.ok) throw new Error(d.error || "Request failed"); return d; });
+  });
+}
+function esc(s){ var d=document.createElement("div"); d.textContent = s==null?"":s; return d.innerHTML; }
+function money(n){ return "₹" + Number(n||0).toLocaleString("en-IN"); }
+function show(el, cls, text){ el.className = "out msg " + cls; el.textContent = text; }
+function formData(f){ var o={}; new FormData(f).forEach(function(v,k){o[k]=v}); o.optIn = !!f.optIn && f.optIn.checked; return o; }
+function submitter(form, fn){
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var btn = form.querySelector("button"), out = form.querySelector(".out");
+    btn.disabled = true; out.className = "out"; out.textContent = "";
+    Promise.resolve(fn(formData(form), out)).catch(function(err){ show(out,"err",err.message); }).then(function(){ btn.disabled = false; });
+  });
+}
+
+// Routing
+var pages = ["home","plans","trainers","contact","register","login"];
+function route(){
+  var id = location.hash.slice(1); if(pages.indexOf(id) < 0) id = "home";
+  pages.forEach(function(p){ document.getElementById(p).hidden = p !== id; });
+  document.querySelectorAll("#nav a").forEach(function(a){ a.getAttribute("href")==="#"+id ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"); });
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", route);
+
+// Plans
+function renderPlans(list, sample){
+  plans = list;
+  document.getElementById("plansGrid").innerHTML = list.map(function(p){
+    return '<div class="card"><span class="tag">'+esc(p.type)+'</span><h3>'+esc(p.name)+'</h3><div class="price">'+money(p.price)+' <small>/ '+esc(p.duration)+'</small></div><p class="note">Includes all gym floor access.</p><a class="btn alt" href="#register" data-plan="'+esc(p.id)+'">Choose plan</a></div>';
+  }).join("");
+  document.getElementById("plansNote").textContent = sample ? "Showing sample plans. Connect the Salesforce function to show your real plans." : "";
+  document.getElementById("planSelect").innerHTML = '<option value="">Select a plan</option>' + list.map(function(p,i){
+    return '<option value="'+esc(p.id||("sample"+i))+'">'+esc(p.name)+' ('+esc(p.type)+', '+esc(p.duration)+') '+money(p.price)+'</option>';
+  }).join("");
+}
+document.getElementById("plansGrid").addEventListener("click", function(e){
+  var a = e.target.closest("[data-plan]"); if(a) setTimeout(function(){ document.getElementById("planSelect").value = a.dataset.plan; },0);
+});
+call("plans",null,true).then(function(d){ renderPlans(d,false); }).catch(function(){ renderPlans(SAMPLE_PLANS,true); });
+
+// Trainers
+function renderTrainers(list, sample){
+  document.getElementById("trainersGrid").innerHTML = list.map(function(t){
+    var img = t.photo ? '<img class="avatar" alt="'+esc(t.name)+'" src="'+esc(t.photo)+'">' : '<div class="avatar" aria-hidden="true">'+esc(t.name.charAt(0))+'</div>';
+    return '<div class="card">'+img+'<h3>'+esc(t.name)+'</h3><span class="tag">'+esc(t.speciality)+'</span><p class="note">'+esc(t.bio)+'</p></div>';
+  }).join("");
+  document.getElementById("trainersNote").textContent = sample ? "Showing sample trainers." : "";
+}
+call("trainers",null,true).then(function(d){ renderTrainers(d,false); }).catch(function(){ renderTrainers(SAMPLE_TRAINERS,true); });
+
+// Forms
+submitter(document.getElementById("contactForm"), function(d,out){
+  return call("contact", d).then(function(){ show(out,"ok","Thanks. We will contact you soon."); document.getElementById("contactForm").reset(); });
+});
+submitter(document.getElementById("regForm"), function(d,out){
+  var p = plans.filter(function(x,i){ return (x.id||("sample"+i)) === d.planId; })[0];
+  if(!p || !p.id) throw new Error("Choose a plan from your live Salesforce plans to register.");
+  d.duration = parseInt(p.duration,10) || 1;
+  return call("register", d).then(function(){
+    show(out,"ok","You are registered. Your membership details are on the way to your WhatsApp. Pay at the gym on your first visit.");
+    document.getElementById("regForm").reset();
+  });
+});
+submitter(document.getElementById("phoneForm"), function(d,out){
+  return call("otp-request", {phone:d.phone}).then(function(r){
+    challenge = r.challenge; show(out,"ok","If this number is registered, a code is on its way.");
+    document.getElementById("codeForm").hidden = false; document.querySelector("#codeForm input").focus();
+  });
+});
+submitter(document.getElementById("codeForm"), function(d,out){
+  return call("otp-verify", {challenge:challenge, code:d.code}).then(function(r){
+    session = r.session; return call("me", {session:session});
+  }).then(function(m){
+    document.getElementById("phoneForm").hidden = true; document.getElementById("codeForm").hidden = true;
+    var box = document.getElementById("member"); box.hidden = false;
+    box.innerHTML = '<h3>Hi, '+esc(m.name)+'</h3><div class="stat"><span>Status</span><span class="pill '+(m.active?'on':'off')+'">'+(m.active?'Active':'Expired')+'</span></div>'
+     +'<div class="stat"><span>Plan</span><b>'+esc(m.plan)+'</b></div><div class="stat"><span>Valid till</span><b>'+esc(m.end)+'</b></div>'
+     +'<div class="stat"><span>Total</span><b>'+money(m.total)+'</b></div><div class="stat"><span>Paid</span><b>'+money(m.paid)+'</b></div>'
+     +'<div class="stat"><span>Pending</span><b>'+money(m.remaining)+'</b></div><p class="note">To renew or pay, speak to the front desk.</p>'
+     +'<button class="btn alt" id="logout" type="button">Log out</button>';
+    document.getElementById("logout").onclick = function(){ session=null; challenge=null; box.hidden=true; document.getElementById("phoneForm").hidden=false; document.getElementById("phoneForm").reset(); };
+  });
+});
+route();
+</script>
+</body>
+</html>
